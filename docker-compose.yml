@@ -1,0 +1,29 @@
+name: mcp
+
+services:
+  context7:
+    container_name: context7
+    build:
+      context: ./context7
+      dockerfile: Dockerfile
+    ports:
+      - 3090:3000
+    restart: unless-stopped
+    networks:
+      - mcp-network
+
+  outline:
+    container_name: outline
+    image: ghcr.io/vortiago/mcp-outline:latest
+    environment:
+      - OUTLINE_API_KEY=${OUTLINE_API_KEY}
+      - MCP_TRANSPORT=streamable-http
+    ports:
+      - 3091:3000
+    restart: unless-stopped
+    networks:
+      - mcp-network
+
+networks:
+  mcp-network:
+    driver: bridge
