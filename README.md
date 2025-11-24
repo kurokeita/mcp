@@ -11,7 +11,8 @@
    ```
 
 2. Get the Outline API key and set it into the `.env` file.
-3. Run docker compose:
+3. Generate a random string token for the MCP_PROXY_AUTH_TOKEN and set it into the `.env` file.
+4. Run docker compose:
 
    ```sh
    docker compose up -d
@@ -36,3 +37,8 @@
         "type": "http"
       }
     }
+
+## How to run the MCP Inspector
+
+1. Open a browser with the address `http://localhost:6274?MCP_PROXY_AUTH_TOKEN=<MCP_PROXY_AUTH_TOKEN>`.
+2. How to use: [MCP Inspector](https://github.com/modelcontextprotocol/inspector)

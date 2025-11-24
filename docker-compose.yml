@@ -24,6 +24,19 @@ services:
     networks:
       - mcp-network
 
+  inspector:
+    container_name: inspector
+    image: ghcr.io/modelcontextprotocol/inspector:latest
+    ports:
+      - 6274:6274
+      - 6277:6277
+    restart: unless-stopped
+    environment:
+      - HOST=0.0.0.0
+      - MCP_PROXY_AUTH_TOKEN=${MCP_PROXY_AUTH_TOKEN}
+    networks:
+      - mcp-network
+
 networks:
   mcp-network:
     driver: bridge
