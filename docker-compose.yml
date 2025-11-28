@@ -17,6 +17,8 @@ services:
     image: ghcr.io/vortiago/mcp-outline:latest
     environment:
       - OUTLINE_API_KEY=${OUTLINE_API_KEY}
+      - OUTLINE_READ_ONLY=true
+      - OUTLINE_DISABLE_AI_TOOLS=true
       - MCP_TRANSPORT=streamable-http
     ports:
       - 3091:3000
